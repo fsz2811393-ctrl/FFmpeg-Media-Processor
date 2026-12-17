@@ -1,0 +1,35 @@
+name: Android APK
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Build with a temporary test key
+        run: bash prepare.sh
+      - name: Verify and package
+        run: |
+          android-15/apksigner verify --verbose --print-certs LiteFrame-1.0.apk
+          mkdir ci-output
+          cp LiteFrame-1.0.apk ci-output/LiteFrame-1.0-ci.apk
+          cd ci-output
+          sha256sum LiteFrame-1.0-ci.apk > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LiteFrame-1.0-ci
+          path: ci-output/
+          if-no-files-found: error
