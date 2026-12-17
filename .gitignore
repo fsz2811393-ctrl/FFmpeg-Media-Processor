@@ -1,0 +1,15 @@
+/android-15/
+/android-35/
+/lib/
+/app/build/
+/ci-output/
+/*.aar
+/*.apk
+/*.idsig
+/*.p12
+/pass
+/build-tools_r35_linux.zip
+/platform-35_r02.zip
+/ecj-3.39.0.jar
+/smart.jar
+/common.jar
